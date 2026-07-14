@@ -186,6 +186,7 @@ const enPart5 = {
     generateCommitMessage: "Generate commit message",
     generateCommitMessageChinese: "Generate Chinese commit message",
     generateCommitMessageEnglish: "Generate English commit message",
+    generateCommitMessageRussian: "Generate Russian commit message",
     generateCommitMessageEngineCodex: "Use Codex engine",
     generateCommitMessageEngineClaude: "Use Claude engine",
     generateCommitMessageEngineGemini: "Use Gemini engine",

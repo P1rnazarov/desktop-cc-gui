@@ -128,8 +128,45 @@ const LABELS_EN: MenuLabels = MenuLabels {
     about_prefix: "About",
 };
 
-/// Read the saved UI language from the client `app` store. Defaults to `zh`
-/// (matching the frontend default) when unset or unreadable. Only zh/en exist.
+const LABELS_RU: MenuLabels = MenuLabels {
+    check_for_updates: "Проверить обновления…",
+    settings: "Настройки…",
+    file: "Файл",
+    new_agent: "Новый агент",
+    new_worktree_agent: "Новый worktree-агент",
+    new_clone_agent: "Новый clone-агент",
+    new_window: "Новое окно",
+    add_workspace: "Добавить рабочую область…",
+    close_window: "Закрыть окно",
+    quit: "Выход",
+    edit: "Правка",
+    composer: "Композер",
+    cycle_model: "Переключить модель",
+    cycle_access: "Переключить режим доступа",
+    cycle_reasoning: "Переключить режим рассуждения",
+    cycle_collaboration: "Переключить режим сотрудничества",
+    view: "Вид",
+    toggle_projects_sidebar: "Показать/скрыть панель проектов",
+    toggle_git_sidebar: "Показать/скрыть правую панель",
+    toggle_global_search: "Показать/скрыть глобальный поиск",
+    toggle_debug_panel: "Показать/скрыть панель отладки",
+    toggle_terminal: "Показать/скрыть терминал",
+    toggle_devtools: "Показать/скрыть инструменты разработчика",
+    next_agent: "Следующий агент",
+    prev_agent: "Предыдущий агент",
+    next_workspace: "Следующая рабочая область",
+    prev_workspace: "Предыдущая рабочая область",
+    fullscreen: "Полноэкранный режим",
+    window: "Окно",
+    minimize: "Свернуть",
+    maximize: "Развернуть",
+    reload_window: "Перезагрузить окно",
+    help: "Справка",
+    about_prefix: "О программе",
+};
+
+/// Read the saved UI language from the client `app` store.
+/// Defaults to system locale: Russian → ru, Chinese → zh, otherwise en.
 fn saved_menu_labels() -> &'static MenuLabels {
     let language = crate::client_storage::client_store_read("app".to_string())
         .ok()
@@ -141,7 +178,23 @@ fn saved_menu_labels() -> &'static MenuLabels {
         });
     match language.as_deref() {
         Some("en") => &LABELS_EN,
-        _ => &LABELS_ZH,
+        Some("ru") => &LABELS_RU,
+        Some("zh") => &LABELS_ZH,
+        _ => {
+            // Match frontend system default when store is empty.
+            let locale = std::env::var("LANG")
+                .or_else(|_| std::env::var("LC_ALL"))
+                .or_else(|_| std::env::var("LC_MESSAGES"))
+                .unwrap_or_default()
+                .to_ascii_lowercase();
+            if locale.starts_with("ru") {
+                &LABELS_RU
+            } else if locale.starts_with("zh") {
+                &LABELS_ZH
+            } else {
+                &LABELS_EN
+            }
+        }
     }
 }
 

@@ -1702,6 +1702,12 @@ function GitDiffPanelImpl({
             label: t("git.generateCommitMessageEnglish"),
             onSelect: () => generateCommitMessageWithConfig("en", engine),
           },
+          {
+            type: "item",
+            id: "commit-message-ru",
+            label: t("git.generateCommitMessageRussian"),
+            onSelect: () => generateCommitMessageWithConfig("ru", engine),
+          },
         ],
       });
     },

@@ -1,18 +1,43 @@
 import { useTranslation } from "react-i18next";
 import Languages from "lucide-react/dist/esm/icons/languages";
 import LetterText from "lucide-react/dist/esm/icons/letter-text";
-import { saveLanguage } from "../../../i18n";
+import { normalizeLanguage, saveLanguage, type SupportedLanguage } from "../../../i18n";
 
 type LanguageSelectorProps = {
   rowClassName?: string;
 };
 
+const LANGUAGE_OPTIONS: ReadonlyArray<{
+  code: SupportedLanguage;
+  labelKey: string;
+  iconClass: string;
+  icon: "languages" | "letter" | "ru";
+}> = [
+  {
+    code: "zh",
+    labelKey: "settings.languageZh",
+    iconClass: "settings-basic-language-icon-zh",
+    icon: "languages",
+  },
+  {
+    code: "en",
+    labelKey: "settings.languageEn",
+    iconClass: "settings-basic-language-icon-en",
+    icon: "letter",
+  },
+  {
+    code: "ru",
+    labelKey: "settings.languageRu",
+    iconClass: "settings-basic-language-icon-ru",
+    icon: "ru",
+  },
+];
+
 export function LanguageSelector({ rowClassName }: LanguageSelectorProps = {}) {
   const { t, i18n } = useTranslation();
-  const normalizedLanguage = (i18n.language || "").toLowerCase();
-  const currentLanguage = normalizedLanguage.startsWith("en") ? "en" : "zh";
+  const currentLanguage = normalizeLanguage(i18n.language);
 
-  const handleLanguageChange = (newLang: "zh" | "en") => {
+  const handleLanguageChange = (newLang: SupportedLanguage) => {
     if (newLang === currentLanguage) {
       return;
     }
@@ -32,34 +57,31 @@ export function LanguageSelector({ rowClassName }: LanguageSelectorProps = {}) {
           role="radiogroup"
           aria-label={t("settings.language")}
         >
-          <button
-            type="button"
-            role="radio"
-            aria-checked={currentLanguage === "zh"}
-            className={`settings-basic-language-option ${
-              currentLanguage === "zh" ? "active" : ""
-            }`}
-            onClick={() => handleLanguageChange("zh")}
-          >
-            <span className="settings-basic-language-icon settings-basic-language-icon-zh">
-              <Languages size={14} />
-            </span>
-            <span>{t("settings.languageZh")}</span>
-          </button>
-          <button
-            type="button"
-            role="radio"
-            aria-checked={currentLanguage === "en"}
-            className={`settings-basic-language-option ${
-              currentLanguage === "en" ? "active" : ""
-            }`}
-            onClick={() => handleLanguageChange("en")}
-          >
-            <span className="settings-basic-language-icon settings-basic-language-icon-en">
-              <LetterText size={14} />
-            </span>
-            <span>{t("settings.languageEn")}</span>
-          </button>
+          {LANGUAGE_OPTIONS.map((option) => (
+            <button
+              key={option.code}
+              type="button"
+              role="radio"
+              aria-checked={currentLanguage === option.code}
+              className={`settings-basic-language-option ${
+                currentLanguage === option.code ? "active" : ""
+              }`}
+              onClick={() => handleLanguageChange(option.code)}
+            >
+              <span className={`settings-basic-language-icon ${option.iconClass}`}>
+                {option.icon === "letter" ? (
+                  <LetterText size={14} />
+                ) : option.icon === "ru" ? (
+                  <span aria-hidden className="settings-basic-language-ru-mark">
+                    RU
+                  </span>
+                ) : (
+                  <Languages size={14} />
+                )}
+              </span>
+              <span>{t(option.labelKey)}</span>
+            </button>
+          ))}
         </div>
       </div>
     </div>

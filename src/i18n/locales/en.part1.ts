@@ -662,6 +662,7 @@ const enPart1 = {
     language: "Language",
     languageZh: "中文",
     languageEn: "English",
+    languageRu: "Русский",
 
     // Global config
     globalAgentsMd: "Global AGENTS.md",

@@ -18,11 +18,23 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  /* Stay flush with the tabbed section title column — no extra side inset. */
+  padding-inline: 0;
+  min-width: 0;
 }
 
 .settings-project-sessions-header {
   margin-top: 0;
   padding: 0;
+  min-width: 0;
+}
+
+/* When Session Management sits under the Project Management shell, expand
+   content should share the same left edge as the section title/tabs. */
+.settings-section-tabbed > .settings-project-sessions {
+  margin-top: 0;
+  width: 100%;
+  min-width: 0;
 }
 
 .settings-project-sessions-title-wrap {

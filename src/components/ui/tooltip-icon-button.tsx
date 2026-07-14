@@ -62,18 +62,34 @@ export function TooltipIconButton({
     }
   }, []);
 
+  const setOpenSafe = useCallback((next: boolean) => {
+    setOpen((prev) => (prev === next ? prev : next));
+  }, []);
+
   const scheduleOpen = useCallback(() => {
     clearOpenTimer();
     openTimerRef.current = window.setTimeout(() => {
       openTimerRef.current = null;
-      setOpen(true);
+      setOpenSafe(true);
     }, delay);
-  }, [clearOpenTimer, delay]);
+  }, [clearOpenTimer, delay, setOpenSafe]);
 
   const closeNow = useCallback(() => {
     clearOpenTimer();
-    setOpen(false);
-  }, [clearOpenTimer]);
+    setOpenSafe(false);
+  }, [clearOpenTimer, setOpenSafe]);
+
+  const handleOpenChange = useCallback(
+    (next: boolean) => {
+      // Fully control open ourselves via pointer/focus handlers. Allow Radix
+      // to request close (escape/outside), but ignore open requests so its
+      // internal delay does not fight our dwell timer and re-enter updates.
+      if (!next) {
+        closeNow();
+      }
+    },
+    [closeNow],
+  );
 
   useEffect(() => clearOpenTimer, [clearOpenTimer]);
 
@@ -83,7 +99,7 @@ export function TooltipIconButton({
     }
 
     const closeTooltip = () => {
-      setOpen(false);
+      setOpenSafe(false);
     };
     const closeWhenHidden = () => {
       if (document.visibilityState === "hidden") {
@@ -98,7 +114,7 @@ export function TooltipIconButton({
       window.removeEventListener("blur", closeTooltip);
       document.removeEventListener("visibilitychange", closeWhenHidden);
     };
-  }, [open]);
+  }, [open, setOpenSafe]);
 
   useEffect(() => {
     if (disabled) {
@@ -107,9 +123,13 @@ export function TooltipIconButton({
   }, [disabled, closeNow]);
 
   return (
-    <Tooltip open={open} onOpenChange={setOpen} disabled={disabled}>
+    <Tooltip open={open} onOpenChange={handleOpenChange} disabled={disabled}>
+      {/*
+        Use Radix Trigger as the native button (no `render` + asChild).
+        Recreating `render={<button />}` every render + Slot composition has
+        produced Maximum update depth loops under PopperAnchor.
+      */}
       <TooltipTrigger
-        render={<button />}
         delay={delay}
         type={type}
         title={title}
@@ -132,7 +152,7 @@ export function TooltipIconButton({
           // tooltip portal on every click.
           if (!disabled && isKeyboardFocus(event.currentTarget)) {
             clearOpenTimer();
-            setOpen(true);
+            setOpenSafe(true);
           }
         }}
         onBlur={(event) => {
@@ -155,7 +175,7 @@ export function TooltipIconButton({
       >
         {children}
       </TooltipTrigger>
-      {open && (
+      {open ? (
         <TooltipContent
           side={tooltipSide}
           align={tooltipAlign}
@@ -164,7 +184,7 @@ export function TooltipIconButton({
         >
           {label}
         </TooltipContent>
-      )}
+      ) : null}
     </Tooltip>
   );
 }

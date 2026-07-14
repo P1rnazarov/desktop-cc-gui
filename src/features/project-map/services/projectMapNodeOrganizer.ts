@@ -217,7 +217,9 @@ export function buildProjectMapNodeOrganizerPrompt(input: {
   const languageRule =
     input.preferredLanguage === "en"
       ? "Write reasons in English."
-      : "理由用中文为主，保留 English technical terms。";
+      : input.preferredLanguage === "ru"
+        ? "Пиши reasons на русском, technical terms оставляй на English."
+        : "理由用中文为主，保留 English technical terms。";
 
   return [
     "Task: Propose Project Map parent moves for unassigned discoveries.",

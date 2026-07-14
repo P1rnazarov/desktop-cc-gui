@@ -47,7 +47,7 @@ export type ProjectMapNodeKind = ProjectMapKnownNodeKind | string;
 
 export type ProjectMapConfidence = "high" | "medium" | "low" | "unknown";
 
-export type ProjectMapPreferredLanguage = "zh" | "en";
+export type ProjectMapPreferredLanguage = "zh" | "en" | "ru";
 
 export type ProjectMapSourceType =
   | "file"

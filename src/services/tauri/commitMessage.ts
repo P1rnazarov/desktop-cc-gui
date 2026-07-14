@@ -2,12 +2,12 @@ import { invoke } from "@tauri-apps/api/core";
 import type { EngineType } from "../../types";
 import { engineSendMessageSync } from "./appServer";
 
-export type CommitMessageLanguage = "zh" | "en";
+export type CommitMessageLanguage = "zh" | "en" | "ru";
 export type CommitMessageEngine = EngineType;
 
 export async function getCommitMessagePrompt(
   workspaceId: string,
-  language: CommitMessageLanguage = "zh",
+  language: CommitMessageLanguage = "en",
   selectedPaths?: string[],
 ): Promise<string> {
   return invoke("get_commit_message_prompt", { workspaceId, language, selectedPaths });
@@ -15,7 +15,7 @@ export async function getCommitMessagePrompt(
 
 export async function generateCommitMessage(
   workspaceId: string,
-  language: CommitMessageLanguage = "zh",
+  language: CommitMessageLanguage = "en",
   selectedPaths?: string[],
 ): Promise<string> {
   return invoke("generate_commit_message", { workspaceId, language, selectedPaths });
@@ -23,7 +23,7 @@ export async function generateCommitMessage(
 
 export async function generateCommitMessageWithEngine(
   workspaceId: string,
-  language: CommitMessageLanguage = "zh",
+  language: CommitMessageLanguage = "en",
   engine: CommitMessageEngine = "codex",
   selectedPaths?: string[],
 ): Promise<string> {

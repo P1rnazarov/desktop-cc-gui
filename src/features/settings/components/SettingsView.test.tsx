@@ -46,6 +46,12 @@ vi.mock("@tauri-apps/plugin-dialog", () => ({
 
 vi.mock("../../../i18n", () => ({
   saveLanguage: vi.fn(),
+  normalizeLanguage: (lang: string | undefined) => {
+    const lower = (lang ?? "zh").toLowerCase();
+    if (lower.startsWith("en")) return "en";
+    if (lower.startsWith("ru")) return "ru";
+    return "zh";
+  },
   default: {
     use: () => ({ init: vi.fn() }),
   },

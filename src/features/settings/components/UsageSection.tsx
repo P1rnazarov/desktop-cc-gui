@@ -16,6 +16,8 @@ type UsageSectionProps = {
   workspaces: WorkspaceInfo[];
   selectedWorkspaceId: string;
   onWorkspaceChange: (workspaceId: string) => void;
+  /** When true, omit page-level section shell (parent already provides title). */
+  embedded?: boolean;
 };
 
 type UsageScope = "current" | "all";
@@ -43,6 +45,7 @@ export function UsageSection({
   workspaces,
   selectedWorkspaceId,
   onWorkspaceChange,
+  embedded = false,
 }: UsageSectionProps) {
   const { t } = useTranslation();
   const [scope, setScope] = useState<UsageScope>("current");
@@ -250,10 +253,24 @@ export function UsageSection({
     return (value / statistics.totalUsage.totalTokens) * 100;
   }, [statistics]);
 
+  const Wrapper = embedded ? "div" : "section";
+  const wrapperClassName = embedded ? "settings-tab-panel" : "settings-section";
+
   return (
-    <section className="settings-section">
-      <div className="settings-section-title">{t("settings.usagePanel.title")}</div>
-      <div className="settings-section-subtitle">{t("settings.usagePanel.description")}</div>
+    <Wrapper className={wrapperClassName}>
+      {embedded ? (
+        <>
+          <div className="settings-subsection-title">{t("settings.usagePanel.title")}</div>
+          <div className="settings-subsection-subtitle">
+            {t("settings.usagePanel.description")}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="settings-section-title">{t("settings.usagePanel.title")}</div>
+          <div className="settings-section-subtitle">{t("settings.usagePanel.description")}</div>
+        </>
+      )}
       <div className="settings-usage-workspace-picker">
         {workspaces.length > 0 ? (
           <div className="settings-select-wrap">
@@ -776,6 +793,6 @@ export function UsageSection({
           </div>
         </div>
       ) : null}
-    </section>
+    </Wrapper>
   );
 }

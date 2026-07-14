@@ -71,13 +71,16 @@ describe("TooltipIconButton", () => {
     try {
       for (let index = 0; index < 64; index += 1) {
         view.rerender(
-          <TooltipIconButton label="Hide right sidebar" className="sidebar-toggle">
+          <TooltipIconButton
+            label={index % 2 === 0 ? "Hide right sidebar" : "Show right sidebar"}
+            className="sidebar-toggle"
+          >
             <span aria-hidden>icon</span>
           </TooltipIconButton>,
         );
       }
 
-      const currentButton = screen.getByRole("button", { name: "Hide right sidebar" });
+      const currentButton = screen.getByRole("button", { name: "Show right sidebar" });
       expect(currentButton).toBe(initialButton);
       expect(currentButton.className).toContain("sidebar-toggle");
       expect(currentButton.querySelectorAll("button")).toHaveLength(0);

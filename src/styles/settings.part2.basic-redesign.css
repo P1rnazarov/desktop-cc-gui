@@ -10,8 +10,36 @@
   --settings-basic-control: color-mix(in srgb, var(--surface-control) 94%, var(--surface-card) 6%);
   --settings-basic-control-hover: color-mix(in srgb, var(--surface-control-hover) 92%, var(--surface-card) 8%);
   --settings-basic-control-border: color-mix(in srgb, var(--border-strong) 80%, transparent);
-  width: min(100%, 980px);
+  /* Keep the same centered column as `.settings-section` so tabbed shells
+     (Project Management, MCP, …) do not sit at a different width/offset. */
+  width: min(100%, var(--settings-content-fixed-width, 1080px));
+  max-width: 100%;
+  margin-inline: auto;
   color: var(--settings-basic-text);
+}
+
+/* Nested page shells inside a tabbed parent re-applied margin-inline:auto and
+   a second fixed width, which shifted the center column and doubled padding. */
+.settings-section-tabbed > .settings-section,
+.settings-section-tabbed > .settings-tab-panel {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.settings-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.settings-tab-panel-header {
+  margin-top: 0;
+}
+
+.settings-tab-panel .settings-subsection-subtitle {
+  margin-bottom: 0;
 }
 
 .settings-section-basic .settings-section-title,
@@ -896,6 +924,13 @@
 .settings-section-basic .settings-basic-language-icon svg {
   width: 15px;
   height: 15px;
+}
+
+.settings-section-basic .settings-basic-language-ru-mark {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
 .settings-section-basic .settings-input,

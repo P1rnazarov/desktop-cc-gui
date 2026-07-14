@@ -186,6 +186,7 @@ const zhPart5 = {
     generateCommitMessage: "生成提交信息",
     generateCommitMessageChinese: "生成中文提交信息",
     generateCommitMessageEnglish: "生成英文提交信息",
+    generateCommitMessageRussian: "生成俄文提交信息",
     generateCommitMessageEngineCodex: "使用 Codex 引擎",
     generateCommitMessageEngineClaude: "使用 Claude 引擎",
     generateCommitMessageEngineGemini: "使用 Gemini 引擎",

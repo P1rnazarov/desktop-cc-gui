@@ -104,10 +104,17 @@ export function ProjectsSection({
   );
 
   return (
-    <section className="settings-section">
-      <div className="settings-section-title">{t("settings.projectsTitle")}</div>
-      <div className="settings-section-subtitle">
-        {t("settings.projectsDescription")}
+    // Embedded under project-management tabbed shell: do not nest another
+    // `.settings-section` (re-centers via margin-inline:auto and breaks the
+    // fixed-width center column padding).
+    <div className="settings-tab-panel">
+      <div className="settings-subsection-header settings-tab-panel-header">
+        <div>
+          <div className="settings-subsection-title">{t("settings.projectsTitle")}</div>
+          <div className="settings-subsection-subtitle">
+            {t("settings.projectsDescription")}
+          </div>
+        </div>
       </div>
       <div className="settings-subsection-header">
         <div className="settings-subsection-title">{t("settings.groupsTitle")}</div>
@@ -398,6 +405,6 @@ export function ProjectsSection({
           <div className="settings-empty">{t("settings.noProjectsYet")}</div>
         )}
       </div>
-    </section>
+    </div>
   );
 }
