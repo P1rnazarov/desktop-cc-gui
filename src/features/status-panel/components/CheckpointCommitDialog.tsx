@@ -25,7 +25,7 @@ type CheckpointCommitDialogProps = {
   workspacePath?: string | null;
   onCommitMessageChange?: (value: string) => void;
   onGenerateCommitMessage?: (
-    language?: "zh" | "en",
+    language?: "zh" | "en" | "ru",
     engine?: "codex" | "claude" | "gemini" | "opencode",
     selectedPaths?: string[],
   ) => void | Promise<void>;
@@ -37,7 +37,7 @@ type CommitDialogFile = FileChangeSummary & {
   commitPath: string;
 };
 type CommitMessageEngine = "codex" | "claude" | "gemini" | "opencode";
-type CommitMessageLanguage = "zh" | "en";
+type CommitMessageLanguage = "zh" | "en" | "ru";
 
 const COMMIT_MESSAGE_ENGINES: CommitMessageEngine[] = [
   "codex",
@@ -46,7 +46,7 @@ const COMMIT_MESSAGE_ENGINES: CommitMessageEngine[] = [
   "opencode",
 ];
 
-const COMMIT_MESSAGE_LANGUAGES: CommitMessageLanguage[] = ["zh", "en"];
+const COMMIT_MESSAGE_LANGUAGES: CommitMessageLanguage[] = ["zh", "en", "ru"];
 
 export function CheckpointCommitDialog({
   commitError,
@@ -392,9 +392,13 @@ function getCommitMessageLanguageLabel(
   language: CommitMessageLanguage,
   t: (key: string) => string,
 ) {
-  return language === "zh"
-    ? t("git.generateCommitMessageChinese")
-    : t("git.generateCommitMessageEnglish");
+  if (language === "zh") {
+    return t("git.generateCommitMessageChinese");
+  }
+  if (language === "ru") {
+    return t("git.generateCommitMessageRussian");
+  }
+  return t("git.generateCommitMessageEnglish");
 }
 
 function buildCommitDialogFiles(input: {

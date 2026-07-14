@@ -333,6 +333,7 @@ vi.mock("react-i18next", () => ({
         "settings.language": "Language",
         "settings.languageZh": "中文",
         "settings.languageEn": "English",
+        "settings.languageRu": "Русский",
         "settings.projectsTitle": "Projects",
         "settings.projectsDescription": "Group related workspaces and reorder projects within each group.",
         "settings.groupsTitle": "GROUPS",

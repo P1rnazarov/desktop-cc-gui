@@ -2182,6 +2182,7 @@ export function SettingsView({
               )}
               {projectManagementSubTab === "usage" && (
                 <UsageSection
+                  embedded
                   activeWorkspace={selectedSettingsWorkspace}
                   activeEngine={activeEngine}
                   workspaces={projects}

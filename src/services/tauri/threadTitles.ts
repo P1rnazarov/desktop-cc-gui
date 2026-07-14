@@ -31,7 +31,7 @@ export async function renameThreadTitleKey(workspaceId: string, oldThreadId: str
   });
 }
 
-export async function generateThreadTitle(workspaceId: string, threadId: string, userMessage: string, preferredLanguage?: "zh" | "en"): Promise<string> {
+export async function generateThreadTitle(workspaceId: string, threadId: string, userMessage: string, preferredLanguage?: "zh" | "en" | "ru"): Promise<string> {
   return invoke("generate_thread_title", {
     workspaceId,
     threadId,

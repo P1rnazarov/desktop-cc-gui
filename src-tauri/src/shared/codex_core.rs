@@ -48,6 +48,7 @@ fn normalize_preferred_language(preferred_language: Option<&str>) -> Option<&'st
     {
         Some("zh") | Some("zh-cn") | Some("zh-hans") | Some("chinese") => Some("zh"),
         Some("en") | Some("en-us") | Some("en-gb") | Some("english") => Some("en"),
+        Some("ru") | Some("ru-ru") | Some("russian") => Some("ru"),
         _ => None,
     }
 }
@@ -1086,6 +1087,9 @@ mod tests {
         assert_eq!(normalize_preferred_language(Some("ZH-CN")), Some("zh"));
         assert_eq!(normalize_preferred_language(Some("english")), Some("en"));
         assert_eq!(normalize_preferred_language(Some("en-US")), Some("en"));
+        assert_eq!(normalize_preferred_language(Some("ru")), Some("ru"));
+        assert_eq!(normalize_preferred_language(Some("RU-RU")), Some("ru"));
+        assert_eq!(normalize_preferred_language(Some("russian")), Some("ru"));
     }
 
     #[test]

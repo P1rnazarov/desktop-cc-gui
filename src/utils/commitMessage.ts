@@ -10,7 +10,7 @@ const COMMIT_MESSAGE_ENGINES: readonly CommitMessageEngine[] = [
   "gemini",
   "opencode",
 ];
-const COMMIT_MESSAGE_LANGUAGES: readonly CommitMessageLanguage[] = ["zh", "en"];
+const COMMIT_MESSAGE_LANGUAGES: readonly CommitMessageLanguage[] = ["zh", "en", "ru"];
 
 export type LastCommitMessageConfig = {
   engine: CommitMessageEngine;

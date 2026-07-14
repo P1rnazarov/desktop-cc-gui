@@ -786,6 +786,7 @@ const zhPart1 = {
     language: "语言",
     languageZh: "中文",
     languageEn: "English",
+    languageRu: "Русский",
 
     // 全局配置
     globalAgentsMd: "全局 AGENTS.md",

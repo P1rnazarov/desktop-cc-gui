@@ -36,4 +36,22 @@ describe("i18n dynamic locale loading", () => {
 
     expect(writeClientStoreValueMock).toHaveBeenCalledWith("app", "language", "en");
   });
+
+  it("loads Russian locale on switch", async () => {
+    const module = await import("./index");
+    const i18n = await module.i18nReady;
+
+    await i18n.changeLanguage("ru");
+
+    expect(i18n.language).toBe("ru");
+    expect(i18n.hasResourceBundle("ru", "translation")).toBe(true);
+  });
+
+  it("normalizes and saves ru language", async () => {
+    const { saveLanguage } = await import("./index");
+
+    saveLanguage("ru");
+
+    expect(writeClientStoreValueMock).toHaveBeenCalledWith("app", "language", "ru");
+  });
 });

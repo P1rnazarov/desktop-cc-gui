@@ -2,32 +2,71 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { getClientStoreSync, writeClientStoreValue } from "../services/clientStorage";
 
-type SupportedLanguage = "zh" | "en";
+export type SupportedLanguage = "zh" | "en" | "ru";
 
-const supportedLanguages = new Set<SupportedLanguage>(["zh", "en"]);
+const supportedLanguages = new Set<SupportedLanguage>(["zh", "en", "ru"]);
 
 const localeLoaders: Record<SupportedLanguage, () => Promise<{ default: Record<string, unknown> }>> = {
   en: () => import("./locales/en"),
   zh: () => import("./locales/zh"),
+  ru: () => import("./locales/ru"),
 };
 
 const loadedLanguages = new Set<SupportedLanguage>();
 const loadedResources: Partial<Record<SupportedLanguage, Record<string, unknown>>> = {};
 
-function normalizeLanguage(lang: string | undefined): SupportedLanguage {
-  return supportedLanguages.has(lang as SupportedLanguage) ? (lang as SupportedLanguage) : "zh";
+function detectSystemLanguage(): SupportedLanguage {
+  const candidates: string[] = [];
+  if (typeof navigator !== "undefined") {
+    if (Array.isArray(navigator.languages)) {
+      candidates.push(...navigator.languages);
+    }
+    if (navigator.language) {
+      candidates.push(navigator.language);
+    }
+  }
+  for (const candidate of candidates) {
+    const lower = candidate.toLowerCase();
+    if (lower === "ru" || lower.startsWith("ru-")) {
+      return "ru";
+    }
+    if (lower === "zh" || lower.startsWith("zh-")) {
+      return "zh";
+    }
+  }
+  return "en";
+}
+
+export function normalizeLanguage(lang: string | undefined): SupportedLanguage {
+  if (!lang) {
+    return detectSystemLanguage();
+  }
+  const lower = lang.toLowerCase();
+  if (supportedLanguages.has(lower as SupportedLanguage)) {
+    return lower as SupportedLanguage;
+  }
+  if (lower.startsWith("ru")) {
+    return "ru";
+  }
+  if (lower.startsWith("zh")) {
+    return "zh";
+  }
+  if (lower.startsWith("en")) {
+    return "en";
+  }
+  return detectSystemLanguage();
 }
 
 const getStoredLanguage = (): string => {
   const stored = getClientStoreSync<string>("app", "language");
-  if (stored && (stored === "zh" || stored === "en")) {
+  if (stored && supportedLanguages.has(stored as SupportedLanguage)) {
     return stored;
   }
-  return "zh"; // Default to Chinese
+  return detectSystemLanguage();
 };
 
 export const saveLanguage = (lang: string): void => {
-  writeClientStoreValue("app", "language", lang);
+  writeClientStoreValue("app", "language", normalizeLanguage(lang));
 };
 
 if (initReactI18next && typeof initReactI18next === "object") {

@@ -533,6 +533,15 @@ export function GitHistoryWorktreePanel({
               await handleGenerateCommitMessage("en", engine, selectedPathsForGeneration);
             },
           },
+          {
+            type: "item",
+            id: "commit-message-ru",
+            label: t("git.generateCommitMessageRussian"),
+            onSelect: async () => {
+              setCommitMessageMenuEngine(engine);
+              await handleGenerateCommitMessage("ru", engine, selectedPathsForGeneration);
+            },
+          },
         ],
       });
     },
